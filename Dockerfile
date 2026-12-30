@@ -40,5 +40,6 @@ COPY . .
 # Expose port
 EXPOSE 8080
 
-# Start app
-CMD ["node", "index.js"]
+# Start app, restart otomatis setiap 24 jam.
+# Jika app crash sebelum 24 jam, container keluar dan ditangani restart policy Railway.
+CMD ["sh", "-c", "while true; do timeout -k 30s 24h node index.js; code=$?; [ $code -eq 124 ] || [ $code -eq 137 ] || exit $code; echo 'Restart otomatis 24 jam'; done"]
